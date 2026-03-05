@@ -1,0 +1,13 @@
+# Maven produced files
+target/
+
+# NetBeans project files
+nbactions.xml
+nb-configuration.xml
+
+# IDE files
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
