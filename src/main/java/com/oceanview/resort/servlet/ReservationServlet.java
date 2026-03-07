@@ -52,7 +52,7 @@ public class ReservationServlet extends HttpServlet {
                 roomDAO.updateRoomStatus(roomNumber, "Booked");
 
                 // Redirect with success message (or to list)
-                response.sendRedirect("view_reservations.jsp?status=success");
+                response.sendRedirect("view_reservations.jsp?status=success&msg=New reservation created successfully!");
             } else {
                 request.setAttribute("errorMessage", "Failed to add reservation.");
                 request.getRequestDispatcher("add_reservation.jsp").forward(request, response);
