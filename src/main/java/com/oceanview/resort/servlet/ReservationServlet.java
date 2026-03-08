@@ -1,30 +1,34 @@
 package com.oceanview.resort.servlet;
 
-import com.oceanview.resort.dao.ReservationDAO;
-import com.oceanview.resort.dao.RoomDAO;
-import com.oceanview.resort.model.Reservation;
-import com.oceanview.resort.model.Room;
-
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Date;
 import java.time.temporal.ChronoUnit;
 
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import com.oceanview.resort.dao.ReservationDAO;
+import com.oceanview.resort.dao.RoomDAO;
+import com.oceanview.resort.model.Reservation;
+import com.oceanview.resort.model.Room;
+
 @WebServlet("/addReservation")
 public class ReservationServlet extends HttpServlet {
+
     private ReservationDAO reservationDAO;
     private RoomDAO roomDAO;
 
+    @Override
     public void init() {
         reservationDAO = new ReservationDAO();
         roomDAO = new RoomDAO();
     }
 
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -38,9 +42,9 @@ public class ReservationServlet extends HttpServlet {
 
             // Calculate total cost
             long days = ChronoUnit.DAYS.between(checkIn.toLocalDate(), checkOut.toLocalDate());
-            if (days <= 0)
+            if (days <= 0) {
                 days = 1; // Minimum 1 day charge
-
+            }
             Room room = roomDAO.getRoomByNumber(roomNumber);
             BigDecimal totalCost = room.getPricePerNight().multiply(BigDecimal.valueOf(days));
 
@@ -58,8 +62,8 @@ public class ReservationServlet extends HttpServlet {
                 request.getRequestDispatcher("add_reservation.jsp").forward(request, response);
             }
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (IllegalArgumentException | NullPointerException e) {
+            System.err.println("Error: " + e.getMessage());
             request.setAttribute("errorMessage", "Error processing reservation: " + e.getMessage());
             request.getRequestDispatcher("add_reservation.jsp").forward(request, response);
         }

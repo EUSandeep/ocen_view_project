@@ -1,11 +1,15 @@
 package com.oceanview.resort.dao;
 
-import com.oceanview.resort.model.Reservation;
-import com.oceanview.resort.util.DBConnection;
-
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.oceanview.resort.model.Reservation;
+import com.oceanview.resort.util.DBConnection;
 
 public class ReservationDAO {
 
@@ -28,7 +32,7 @@ public class ReservationDAO {
             return rowsAffected > 0;
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("SQLException: " + e.getMessage());
             return false;
         }
     }
@@ -55,7 +59,7 @@ public class ReservationDAO {
                 reservations.add(res);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("SQLException: " + e.getMessage());
         }
         return reservations;
     }
@@ -83,7 +87,7 @@ public class ReservationDAO {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("SQLException: " + e.getMessage());
         }
         return res;
     }
@@ -107,7 +111,7 @@ public class ReservationDAO {
             return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("SQLException: " + e.getMessage());
             return false;
         }
     }
@@ -122,7 +126,7 @@ public class ReservationDAO {
             return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("SQLException: " + e.getMessage());
             return false;
         }
     }

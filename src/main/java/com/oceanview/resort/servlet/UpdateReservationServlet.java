@@ -1,30 +1,34 @@
 package com.oceanview.resort.servlet;
 
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.sql.Date;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
 import com.oceanview.resort.dao.ReservationDAO;
 import com.oceanview.resort.dao.RoomDAO;
 import com.oceanview.resort.model.Reservation;
 import com.oceanview.resort.model.Room;
 import com.oceanview.resort.util.PricingCalculator;
 
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import java.io.IOException;
-import java.math.BigDecimal;
-import java.sql.Date;
-
 @WebServlet("/updateReservation")
 public class UpdateReservationServlet extends HttpServlet {
+
     private ReservationDAO reservationDAO;
     private RoomDAO roomDAO;
 
+    @Override
     public void init() {
         reservationDAO = new ReservationDAO();
         roomDAO = new RoomDAO();
     }
 
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -67,8 +71,8 @@ public class UpdateReservationServlet extends HttpServlet {
             } else {
                 response.sendRedirect("edit_reservation.jsp?id=" + id + "&status=error&msg=Update failed");
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (IllegalArgumentException | NullPointerException e) {
+            System.err.println("Error: " + e.getMessage());
             response.sendRedirect("view_reservations.jsp?status=error&msg=Error processing update");
         }
     }
